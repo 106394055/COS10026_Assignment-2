@@ -27,7 +27,6 @@ $state         = isset($_POST["state"]) ? sanitise_input($_POST["state"]) : "";
 $postcode      = isset($_POST["postcode"]) ? sanitise_input($_POST["postcode"]) : "";
 $streetAddress = isset($_POST["streetAddress"]) ? sanitise_input($_POST["streetAddress"]) : "";
 $suburb        = isset($_POST["suburb"]) ? sanitise_input($_POST["suburb"]) : "";
-$primarySkill  = isset($_POST["primarySkill"]) ? sanitise_input($_POST["primarySkill"]) : "";
 $otherSkills   = isset($_POST["otherSkills"]) ? sanitise_input($_POST["otherSkills"]) : "";
 
 $skillsRaw = isset($_POST["skills"]) && is_array($_POST["skills"]) ? $_POST["skills"] : [];
@@ -135,6 +134,7 @@ if (empty($suburb)) {
     $errors[] = "Suburb/Town must not exceed 40 characters.";
 }
 
+// Validate Skills checkboxes (at least 1 skill must be selected)
 $validSkills = [
     "HTML/CSS",
     "UI/UX Design",
@@ -142,14 +142,22 @@ $validSkills = [
     "Project Management",
     "Digital Marketing",
     "Customer Service",
-    "E-commerce"
+    "E-commerce",
+    "Other"
 ];
-if (empty($primarySkill) || !in_array($primarySkill, $validSkills)) {
-    $errors[] = "Please select a valid Primary Skill.";
+if (empty($skillsClean)) {
+    $errors[] = "Please select at least one skill.";
+} else {
+    foreach ($skillsClean as $sk) {
+        if (!in_array($sk, $validSkills)) {
+            $errors[] = "Invalid skill selected.";
+            break;
+        }
+    }
 }
 
 if (in_array("Other", $skillsClean) && empty($otherSkills)) {
-    $errors[] = "You selected 'Other' under Additional Skills. Please specify your other skills.";
+    $errors[] = "You selected 'Other' under Skills. Please specify your other skills.";
 }
 if (strlen($otherSkills) > 200) {
     $errors[] = "Other Skills description must not exceed 200 characters.";
@@ -207,10 +215,10 @@ if (empty($errors)) {
         }
     }
 
-    $additionalSkillsStr = !empty($skillsClean) ? implode(", ", $skillsClean) : "None";
-    $otherSkillsStr      = !empty($otherSkills) ? $otherSkills : "None";
-    $documentsStr        = !empty($savedFilesList) ? implode(", ", $savedFilesList) : "None";
-    $defaultStatus       = "New";
+    $skillsStr      = implode(", ", $skillsClean);
+    $otherSkillsStr = !empty($otherSkills) ? $otherSkills : "None";
+    $documentsStr   = !empty($savedFilesList) ? implode(", ", $savedFilesList) : "None";
+    $defaultStatus  = "New";
 
     $createTableSql = "CREATE TABLE IF NOT EXISTS eoi (
         EOInumber INT AUTO_INCREMENT PRIMARY KEY,
@@ -225,8 +233,7 @@ if (empty($errors)) {
         postcode VARCHAR(4) NOT NULL,
         street_address VARCHAR(40) NOT NULL,
         suburb VARCHAR(40) NOT NULL,
-        primary_skill VARCHAR(50) NOT NULL,
-        additional_skills VARCHAR(255),
+        skills VARCHAR(255) NOT NULL,
         other_skills TEXT,
         documents VARCHAR(255),
         status ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New'
@@ -237,15 +244,15 @@ if (empty($errors)) {
     } else {
         $insertSql = "INSERT INTO eoi (
             job_ref, first_name, last_name, dob, gender, email, phone,
-            state, postcode, street_address, suburb, primary_skill,
-            additional_skills, other_skills, documents, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            state, postcode, street_address, suburb, skills,
+            other_skills, documents, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = mysqli_prepare($conn, $insertSql);
         if ($stmt) {
             mysqli_stmt_bind_param(
                 $stmt,
-                "ssssssssssssssss",
+                "sssssssssssssss",
                 $jobRef,
                 $firstName,
                 $lastName,
@@ -257,8 +264,7 @@ if (empty($errors)) {
                 $postcode,
                 $streetAddress,
                 $suburb,
-                $primarySkill,
-                $additionalSkillsStr,
+                $skillsStr,
                 $otherSkillsStr,
                 $documentsStr,
                 $defaultStatus
@@ -280,7 +286,7 @@ if (isset($conn) && $conn instanceof mysqli) {
     mysqli_close($conn);
 }
 
-// Page layout variables (same structure as apply.php)
+// Page layout variables
 $pageTitle = (empty($errors) && empty($dbError)) ? "Application Submitted - VinFast" : "Application Error - VinFast";
 $pageDescription = "Expression of Interest submission status at VinFast.";
 $pageAuthor = "Do Vu Khanh Quynh";
@@ -345,8 +351,7 @@ include 'nav.inc';
                     <li><strong>Email:</strong> <?php echo $email; ?></li>
                     <li><strong>Phone:</strong> <?php echo $phoneDigits; ?></li>
                     <li><strong>Address:</strong> <?php echo $streetAddress . ", " . $suburb . ", " . $state . " " . $postcode; ?></li>
-                    <li><strong>Primary Skill:</strong> <?php echo $primarySkill; ?></li>
-                    <li><strong>Additional Skills:</strong> <?php echo $additionalSkillsStr; ?></li>
+                    <li><strong>Skills:</strong> <?php echo $skillsStr; ?></li>
                     <li><strong>Other Skills:</strong> <?php echo $otherSkillsStr; ?></li>
                     <li><strong>Uploaded Documents:</strong> <?php echo $documentsStr; ?></li>
                 </ul>
