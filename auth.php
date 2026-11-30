@@ -145,8 +145,9 @@ function vf_current_user(): ?array
     }
 
     // Include only once and reuse the team's shared mysqli connection.
-    require_once __DIR__ . '/db_connect.php';
     global $conn;
+    require_once __DIR__ . '/db_connect.php';
+    
     if (!isset($conn) || !($conn instanceof mysqli)) {
         vf_auth_service_unavailable();
     }

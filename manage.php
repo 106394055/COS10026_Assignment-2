@@ -9,76 +9,35 @@
  *              by job reference — strictly without JavaScript.
  */
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path'     => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    session_start();
-}
+// Security: verify the authenticated user against MySQL on every request.
+// Only super_admin and application_admin may access the EOI management portal.
+require_once __DIR__ . '/auth.php';
+$vfManager = vf_require_permission('manage_eoi');
 
-// Enforce authentication before doing anything else
-if (empty($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
-    header('Location: login.php?auth_required=1');
-    exit();
-}
+// Preserve Thanh's existing display variables, using authoritative DB values.
+$_SESSION['admin_full_name'] = (string) $vfManager['full_name'];
+$_SESSION['admin_username']  = (string) $vfManager['username'];
+$_SESSION['admin_role']      = (string) $vfManager['role'];
 
-// Enforce 30-minute idle session timeout
-$idleTimeout = 1800;
-if (isset($_SESSION['last_activity']) && (time() - (int) $_SESSION['last_activity']) > $idleTimeout) {
-    $_SESSION = [];
-    if (ini_get('session.use_cookies')) {
-        $params = session_get_cookie_params();
-        setcookie(
-            session_name(),
-            '',
-            time() - 42000,
-            $params['path'],
-            $params['domain'],
-            $params['secure'],
-            $params['httponly']
-        );
-    }
-    session_destroy();
-    header('Location: login.php?timeout=1');
-    exit();
-}
-$_SESSION['last_activity'] = time();
-
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-
+// Reuse the shared CSRF token for status updates, deletions, and logout.
+vf_csrf_token();
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// Handle POST Logout cleanly
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['post_action'] ?? '') === 'logout') {
-    $token = isset($_POST['csrf_token']) && is_string($_POST['csrf_token']) ? $_POST['csrf_token'] : '';
-    if (hash_equals($_SESSION['csrf_token'], $token)) {
-        $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $params = session_get_cookie_params();
-            setcookie(
-                session_name(),
-                '',
-                time() - 42000,
-                $params['path'],
-                $params['domain'],
-                $params['secure'],
-                $params['httponly']
-            );
-        }
-        session_destroy();
-        header('Location: login.php?logged_out=1');
-        exit();
+// Handle POST logout with the existing form, but shared secure session cleanup.
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+    && ($_POST['post_action'] ?? '') === 'logout') {
+    $token = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null;
+    if (!vf_verify_csrf($token)) {
+        http_response_code(403);
+        exit('Invalid security token. Please reload the page and try again.');
     }
+    vf_sign_out();
+    header('Location: login.php?logged_out=1');
+    exit;
 }
-
 require_once __DIR__ . '/db_connect.php';
 
 // Ensure `eoi` table exists (matches process_eoi.sql schema)
