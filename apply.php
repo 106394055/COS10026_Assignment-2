@@ -397,7 +397,7 @@ include 'nav.inc';
                                 <p>Applications are currently under review by our HR team.</p>
                             </div>
                         </li>
-                        <li class="timeline-item timeline-item--highlight">
+                        <li class="timeline-item">
                             <div class="timeline-badge bg-teal">📝</div>
                             <div class="timeline-content">
                                 <span class="date">November 01, 2026</span>
@@ -405,10 +405,10 @@ include 'nav.inc';
                                 <p>You will be notified whether you are selected for an interview.</p>
                             </div>
                         </li>
-                        <li class="timeline-item">
+                        <li class="timeline-item timeline-item--highlight">
                             <div class="timeline-badge bg-purple">👥</div>
                             <div class="timeline-content">
-                                <span class="date">November 29, 2026</span>
+                                <span class="date">December 05, 2026</span>
                                 <h3>Interview</h3>
                                 <p>Selected candidates will be invited to an interview.</p>
                             </div>
