@@ -215,13 +215,10 @@ include 'nav.inc';
                         </legend>
 
                         <div class="form-group col-full">
-                            <label for="primarySkill">
-                                Primary Skill <span class="required">*</span>
-                            </label>
-                        </div>
-
-                        <div class="form-group col-full">
                             <fieldset class="skills-fieldset">
+                                <legend class="skills-legend">
+                                    Skills (Select all that apply) <span class="required">*</span>
+                                </legend>
                                 <div class="checkbox-grid">
                                     <label class="checkbox-item" for="skill-html">
                                         <input type="checkbox" id="skill-html" name="skills[]" value="HTML/CSS">
@@ -267,7 +264,7 @@ include 'nav.inc';
                         </div>
 
                         <div class="form-group col-full">
-                            <label for="otherSkills">Other Skills (Optional)</label>
+                            <label for="otherSkills">Other Skills (Required if "Other" is checked)</label>
                             <textarea id="otherSkills" name="otherSkills" rows="3"
                                 placeholder="e.g. Languages, software tools, certifications, etc."></textarea>
                             <span class="field-hint">Maximum 200 characters</span>
