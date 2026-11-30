@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 28, 2026 at 05:01 AM
+-- Generation Time: Nov 30, 2026 at 03:50 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.5.12
 
@@ -47,10 +47,10 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`user_id`, `username`, `full_name`, `email`, `country_code`, `phone_e164`, `password_hash`, `role`, `account_status`, `candidate_id`, `created_at`) VALUES
 (1, 'admin', 'Assessment Administrator', 'admin@gmail.com\r\n', NULL, NULL, '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'super_admin', 'active', NULL, '2026-11-26 08:36:46'),
-(2, 'QuynhMina ', 'Mina', 'mina@vinfast.test', NULL, NULL, '$2y$12$CE8BqLSlqd/GNFLORBM3qOa1tCHTY.bmd3kn81DKSZFg/ObxoPKsW', 'super_admin', 'active', NULL, '2026-11-28 02:21:02'),
-(3, 'EthanD', 'Duong Nguyen Khoi', 'ethan@vinfast.test', NULL, NULL, '$2y$12$ige9/mTkNxliEo0CdxtUeOMNWcT3VsBDazCOlaSLR7pbrsY1o83ae', 'jobs_admin', 'active', NULL, '2026-11-28 02:23:19'),
-(4, 'thanh', 'Thanh', 'thanh@vinfast.test', NULL, NULL, '$2y$12$LuIT0yOC5JTXlM8WrFk7peIEeXYMQ0IiQaPp2lN9Eh.nAAJnKwfye', 'application_admin', 'active', NULL, '2026-11-28 02:25:12'),
-(5, 'dai', 'Dai', 'dai@vinfast.test', NULL, NULL, '$2y$12$IXKGN1JaFMkAh8mdX8J7aOCd2Mt4zq4lH33J53i4xocaJ70Q27j3e', 'about_admin', 'active', NULL, '2026-11-28 02:32:43');
+(2, 'QuynhMina', 'Mina', 'mina@vinfast.test', NULL, NULL, '$2y$12$3ohcXmOHWikJgnOrOB16Y.JMb/O4ZWIxCu1njUArgme3KFHX.1qoG', 'super_admin', 'active', NULL, '2026-11-28 02:21:02'),
+(3, 'EthanD', 'Duong Nguyen Khoi', 'ethan@vinfast.test', NULL, NULL, '$2y$12$8wRZ7UquDUQHkcKZalJkXuNix9/tBkDtZmqGB2ox8vfWagKUImcTm', 'jobs_admin', 'active', NULL, '2026-11-28 02:23:19'),
+(4, 'thanh', 'Thanh', 'thanh@vinfast.test', NULL, NULL, '$2y$12$v/xc7ibqAo2/OaLe2p.Jx.kA7PPEgeC6eQblXSqy9jJI61h8u3vfC', 'application_admin', 'active', NULL, '2026-11-28 02:25:12'),
+(5, 'dai', 'Dai', 'dai@vinfast.test', NULL, NULL, '$2y$12$8Mc8xE0LX58inis03Z23sONedI2P1lsbdx2gJ7VxOx09hLD8oCTF2', 'about_admin', 'active', NULL, '2026-11-28 02:32:43');
 
 --
 -- Indexes for dumped tables
