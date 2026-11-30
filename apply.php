@@ -218,25 +218,10 @@ include 'nav.inc';
                             <label for="primarySkill">
                                 Primary Skill <span class="required">*</span>
                             </label>
-                            <select id="primarySkill" name="primarySkill">
-                                <option value="" selected>
-                                    Select your strongest skill
-                                </option>
-                                <option value="HTML/CSS">HTML/CSS</option>
-                                <option value="UI/UX Design">UI/UX Design</option>
-                                <option value="Data Analysis">Data Analysis</option>
-                                <option value="Project Management">Project Management</option>
-                                <option value="Digital Marketing">Digital Marketing</option>
-                                <option value="Customer Service">Customer Service</option>
-                                <option value="E-commerce">E-commerce</option>
-                            </select>
                         </div>
 
                         <div class="form-group col-full">
                             <fieldset class="skills-fieldset">
-                                <legend class="skills-legend">
-                                    Additional Skills (Select all that apply)
-                                </legend>
                                 <div class="checkbox-grid">
                                     <label class="checkbox-item" for="skill-html">
                                         <input type="checkbox" id="skill-html" name="skills[]" value="HTML/CSS">
