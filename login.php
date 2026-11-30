@@ -6,6 +6,18 @@
  */
 require_once __DIR__ . '/auth.php';
 
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+    && ($_POST['vf_nav_action'] ?? '') === 'sign_out') {
+    $token = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null;
+    if (!vf_verify_csrf($token)) {
+        http_response_code(403);
+        exit('Invalid sign-out request.');
+    }
+    vf_sign_out();
+    header('Location: login.php?logged_out=1');
+    exit;
+}
+
 function login_h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
