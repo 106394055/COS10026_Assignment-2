@@ -16,9 +16,8 @@ $vfNavEsc = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTE
 $vfNavRoleLabels = [
     'super_admin' => 'Super Administrator',
     'application_admin' => 'Applications Administrator',
-    'jobs_admin' => 'Accounts & Jobs Administrator',
+    'jobs_admin' => 'Jobs & EOI Administrator',
     'about_admin' => 'About & Team Administrator',
-    'candidate' => 'Candidate',
 ];
 ?>
 <!-- Role-aware navigation, retaining existing shared links and classes -->
@@ -43,17 +42,11 @@ $vfNavRoleLabels = [
                         <p class="vf-account__name"><?= $vfNavEsc($vfNavName !== '' ? $vfNavName : 'User') ?></p>
                         <p class="vf-account__role"><?= $vfNavEsc($vfNavRoleLabels[$vfNavRole]) ?></p>
                         <hr class="vf-account__divider">
-                        <?php if (in_array($vfNavRole, ['super_admin', 'application_admin'], true)): ?>
+                        <?php if (in_array($vfNavRole, ['super_admin', 'application_admin', 'jobs_admin'], true)): ?>
                             <a class="vf-account__link" href="manage.php">EOI Dashboard <span aria-hidden="true">›</span></a>
-                        <?php endif; ?>
-                        <?php if (in_array($vfNavRole, ['super_admin', 'jobs_admin'], true)): ?>
-                            <div class="vf-account__unavailable" aria-label="Manage candidate accounts: coming next"><span>Manage candidate accounts</span><small>Coming next</small></div>
                         <?php endif; ?>
                         <?php if (in_array($vfNavRole, ['super_admin', 'about_admin'], true)): ?>
                             <div class="vf-account__unavailable" aria-label="Manage team information: coming next"><span>Manage team information</span><small>Coming next</small></div>
-                        <?php endif; ?>
-                        <?php if ($vfNavRole === 'candidate'): ?>
-                            <div class="vf-account__unavailable" aria-label="My applications: coming next"><span>My applications</span><small>Coming next</small></div>
                         <?php endif; ?>
                         <?php if ($vfNavRole === 'jobs_admin'): ?>
                             <a class="vf-account__link" href="jobs.php">View job listings <span aria-hidden="true">›</span></a>

@@ -26,9 +26,9 @@ function login_h(string $value): string
 function vf_login_destination(string $role): string
 {
     return match ($role) {
-        'super_admin', 'application_admin' => 'manage.php',
+        'super_admin', 'application_admin', 'jobs_admin' => 'manage.php',
         'about_admin' => 'about.php',
-        'jobs_admin', 'candidate' => 'jobs.php',
+        'candidate' => 'jobs.php',
         default => 'jobs.php',
     };
 }

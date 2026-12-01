@@ -38,7 +38,7 @@ function vf_can(string $role, string $permission): bool
             'access_staff_dashboard', 'edit_own_profile',
         ],
         'jobs_admin' => [
-            'manage_jobs', 'manage_accounts', 'view_login_history',
+            'manage_jobs', 'manage_eoi',
             'access_staff_dashboard', 'edit_own_profile',
         ],
         'application_admin' => [
