@@ -359,7 +359,7 @@ include 'nav.inc';
                     <li><strong>Email:</strong> <?php echo $email; ?></li>
                     <li><strong>Phone:</strong> <?php echo $phoneDigits; ?></li>
                     <li><strong>Address:</strong> <?php echo $streetAddress . ", " . $suburb . ", " . $state . " " . $postcode; ?></li>
-                    <li><strong>Skills:</strong> <?php echo $skillsStr; ?></li>
+                    <li><strong>Skills:</strong> <?php echo implode(", ", $skillsClean); ?></li>
                     <li><strong>Other Skills:</strong> <?php echo $otherSkillsStr; ?></li>
                     <li><strong>Uploaded Documents:</strong> <?php echo $documentsStr; ?></li>
                 </ul>
