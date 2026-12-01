@@ -1,5 +1,7 @@
 -- VINFAST / COS10026 - database/database.sql
--- Step 3: Consolidated baseline for NEW local installations.
+-- Step 6.4: Staff-only baseline for NEW local installations.
+-- Matched to vinfast_db.sql (structure-only export on Dec 1, 2026).
+-- STAFF-ONLY. No public registration or Candidates table.
 -- IMPORTANT: This is NOT an application-data synchronization script.
 -- Existing database tables are NOT rebuilt: CREATE TABLE IF NOT EXISTS leaves
 -- existing schemas unchanged. Review / backup before first import.
@@ -9,11 +11,19 @@
 -- The team will exchange EOI updates as carefully reviewed data-only exports.
 -- The public assessment account (admin/admin) must NEVER be deployed to production.
 
+-- Database Initialization
+-- Consolidated by: Do Vu Khanh Quynh
+
 CREATE DATABASE IF NOT EXISTS `vinfast_db`
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `vinfast_db`;
 
--- 1. Staff authentication. Public applicant registration is not part of this step.
+-- ============================================================================
+-- SECTION 1: USER AUTHENTICATION & HR MANAGEMENT (`users` table)
+-- Schema & Seed Data Author : Duong Nguyen Khoi (users.sql)
+-- HR Admin Integration      : Nguyen Nhat Thanh (manage.sql)
+-- ============================================================================
+
 CREATE TABLE IF NOT EXISTS `users` (
   `user_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `username` VARCHAR(50) NOT NULL,
@@ -22,17 +32,14 @@ CREATE TABLE IF NOT EXISTS `users` (
   `country_code` CHAR(2) DEFAULT NULL,
   `phone_e164` VARCHAR(16) DEFAULT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
-  `role` ENUM('candidate','jobs_admin','application_admin','about_admin','super_admin') NOT NULL DEFAULT 'candidate',
+  `role` ENUM('jobs_admin','application_admin','about_admin','super_admin') NOT NULL DEFAULT 'super_admin',
   `account_status` ENUM('active','disabled') NOT NULL DEFAULT 'active',
-  -- Retained temporarily because current auth.php/login.php reference it.
-  -- No CANDIDATES table is created in this revised design.
   `candidate_id` INT UNSIGNED DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`user_id`),
-  UNIQUE KEY `uq_users_username` (`username`),
+  UNIQUE KEY `username` (`username`),
   UNIQUE KEY `uq_users_email` (`email`),
-  UNIQUE KEY `uq_users_phone` (`phone_e164`),
-  UNIQUE KEY `uq_users_candidate_id` (`candidate_id`)
+  UNIQUE KEY `uq_users_phone` (`phone_e164`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Assessment-only marker account: username admin / password admin.
@@ -42,7 +49,12 @@ INSERT IGNORE INTO `users`
 VALUES
   ('admin', 'Assessment Administrator', 'admin@example.test', '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'super_admin', 'active');
 
--- 2. Job catalogue. Preserve any local edits by ignoring existing job_ref values.
+-- ============================================================================
+-- SECTION 2: JOB POSITIONS CATALOGUE (`jobs` table)
+-- Author: Duong Nguyen Khoi (jobs.sql)
+-- Used by: jobs.php, search.php, apply.php
+-- ============================================================================
+
 CREATE TABLE IF NOT EXISTS `jobs` (
   `job_ref` char(5) NOT NULL,
   `category` varchar(100) NOT NULL,
@@ -69,6 +81,12 @@ INSERT IGNORE INTO `jobs` (`job_ref`, `category`, `job_title`, `team`, `reports_
 ('VF003', 'Data & Analytics', 'E-Commerce Data Analyst', 'Digital Retail Analytics Team', 'Head of Data Analytics', 'Hybrid (Ho Chi Minh City / Remote)', 'Full-Time, flexible hours (core hours 10:00 AM - 4:00 PM ICT)', '20,000,000 - 35,000,000 VND per month (gross)', 'Analyse digital retail data to optimise the customer journey for VinFast\'s online retail platform. Provide actionable insights to improve sales performance for recent launches.', 'Track and report on e-commerce metrics including conversion rates and customer drop-offs.\r\nAnalyse user behaviour during digital pre-ordering workflows for upcoming launches.\r\nBuild dashboards in Power BI or Tableau to visualise daily online retail performance.\r\nIdentify traffic bottlenecks to help front-end teams optimise page load speed.\r\nProvide data-driven recommendations to improve the digital checkout experience.', 'Bachelor\'s degree in Data Science, Statistics, Computer Science, or a related field.\r\nMinimum 2 years of experience in e-commerce data analysis.\r\nProficiency in SQL and data visualisation tools.\r\nStrong analytical skills to interpret complex web traffic data.', 'Professional working proficiency in English (IELTS 6.0 equivalent or higher).\r\nExperience with Python or R for advanced data modelling.\r\nBackground in automotive retail analytics.', '30-day goal: Build one tracking dashboard for the VF MPV 7 digital sales funnel.\r\n90-day goal: Deliver evidence-backed recommendations for two major checkout drop-off points, adopted by the product teams within 90 days.', 'Comprehensive health insurance, flexible working hours, and employee discounts on eligible company products.', 'VinFast Digital Retail is an equal opportunity employer, considering candidates regardless of gender, age, ethnicity, religion, or disability.', '2026-10-09'),
 ('VF004', 'Customer Service & Operations', 'Customer Experience CRM Manager', 'Customer Experience Team', 'Director of E-Commerce', 'Hybrid (Ho Chi Minh City / Remote)', 'Full-Time, flexible hours (core hours 10:00 AM - 4:00 PM ICT)', '40,000,000 - 65,000,000 VND per month (gross)', 'Lead customer relationship management initiatives to enhance the digital purchasing journey for VinFast\'s online customers. Design and execute automated communication strategies to support the online retail platform.', 'Manage the CRM platform to track customer interactions across the digital retail ecosystem.\r\nDevelop automated email and SMS workflows to nurture leads for upcoming launches.\r\nSegment customer data to deliver personalised post-purchase communications.\r\nMonitor customer satisfaction metrics to identify friction points in the e-commerce journey.\r\nCollaborate with the Data Analytics team to measure the ROI of retention campaigns.', 'Bachelor\'s degree in Marketing, Business, Communications, or a related field.\r\nMinimum 4 years of experience managing enterprise CRM systems (such as Salesforce or HubSpot).\r\nProven track record in designing customer journey maps and automated marketing workflows.\r\nStrong analytical skills to interpret engagement data and customer feedback.', 'Professional working proficiency in English (IELTS 6.0 equivalent or higher).\r\nExperience in the automotive sector or high-value e-commerce retail.\r\nFamiliarity with data privacy regulations regarding customer communications.', '60-day goal: Deploy an automated post-purchase email sequence for the VF MPV 7 with an open rate of at least 40%.\r\n90-day goal: Raise repeat-purchase rate by 8% through targeted re-engagement campaigns.', 'Comprehensive health insurance, flexible working hours, and employee discounts on eligible company products.', 'VinFast Digital Retail is an equal opportunity employer, considering candidates regardless of gender, age, ethnicity, religion, or disability.', '2026-10-09');
 
+-- ============================================================================
+-- SECTION 3: EXPRESSION OF INTEREST APPLICATIONS (`eoi` table)
+-- Schema & Submission Author : Do Vu Khanh Quynh (process_eoi.sql -> process_eoi.php)
+-- HR Query & Status Control  : Nguyen Nhat Thanh (manage.sql -> manage.php)
+-- ============================================================================
+
 CREATE TABLE IF NOT EXISTS `eoi` (
   `EOInumber` INT NOT NULL AUTO_INCREMENT,
   `job_ref` VARCHAR(10) NOT NULL,
@@ -90,6 +108,7 @@ CREATE TABLE IF NOT EXISTS `eoi` (
   PRIMARY KEY (`EOInumber`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- 4. Team contributions. Dai will provide four actual records separately.
 CREATE TABLE IF NOT EXISTS `about` (
   `member_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `student_id` VARCHAR(30) NOT NULL,
