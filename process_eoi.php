@@ -215,6 +215,12 @@ if (empty($errors)) {
         }
     }
 
+    // Map the selected skills onto the three existing EOI columns.
+    // The first checked skill is primary; the rest are additional.
+    $primarySkill = $skillsClean[0];
+    $additionalSkills = count($skillsClean) > 1
+        ? implode(", ", array_slice($skillsClean, 1))
+        : "None";
     $skillsStr      = implode(", ", $skillsClean);
     $otherSkillsStr = !empty($otherSkills) ? $otherSkills : "None";
     $documentsStr   = !empty($savedFilesList) ? implode(", ", $savedFilesList) : "None";
@@ -233,7 +239,8 @@ if (empty($errors)) {
         postcode VARCHAR(4) NOT NULL,
         street_address VARCHAR(40) NOT NULL,
         suburb VARCHAR(40) NOT NULL,
-        skills VARCHAR(255) NOT NULL,
+        primary_skill VARCHAR(50) NOT NULL,
+        additional_skills VARCHAR(255) DEFAULT NULL,
         other_skills TEXT,
         documents VARCHAR(255),
         status ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New'
@@ -244,15 +251,15 @@ if (empty($errors)) {
     } else {
         $insertSql = "INSERT INTO eoi (
             job_ref, first_name, last_name, dob, gender, email, phone,
-            state, postcode, street_address, suburb, skills,
-            other_skills, documents, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            state, postcode, street_address, suburb, primary_skill,
+            additional_skills, other_skills, documents, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = mysqli_prepare($conn, $insertSql);
         if ($stmt) {
             mysqli_stmt_bind_param(
                 $stmt,
-                "sssssssssssssss",
+                "ssssssssssssssss",
                 $jobRef,
                 $firstName,
                 $lastName,
@@ -264,7 +271,8 @@ if (empty($errors)) {
                 $postcode,
                 $streetAddress,
                 $suburb,
-                $skillsStr,
+                $primarySkill,
+                $additionalSkills,
                 $otherSkillsStr,
                 $documentsStr,
                 $defaultStatus
