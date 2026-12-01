@@ -18,6 +18,7 @@ $vfNavRoleLabels = [
     'application_admin' => 'Applications Administrator',
     'jobs_admin' => 'Jobs & EOI Administrator',
     'about_admin' => 'About & Team Administrator',
+    'candidate' => 'Candidate',
 ];
 ?>
 <!-- Role-aware navigation, retaining existing shared links and classes -->
@@ -46,7 +47,7 @@ $vfNavRoleLabels = [
                             <a class="vf-account__link" href="manage.php">EOI Dashboard <span aria-hidden="true">›</span></a>
                         <?php endif; ?>
                         <?php if (in_array($vfNavRole, ['super_admin', 'about_admin'], true)): ?>
-                            <div class="vf-account__unavailable" aria-label="Manage team information: coming next"><span>Manage team information</span><small>Coming next</small></div>
+                            <a class="vf-account__link" href="manage_about.php">Manage team information <span aria-hidden="true">›</span></a>
                         <?php endif; ?>
                         <?php if ($vfNavRole === 'jobs_admin'): ?>
                             <a class="vf-account__link" href="jobs.php">View job listings <span aria-hidden="true">›</span></a>
