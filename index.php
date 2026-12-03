@@ -4,6 +4,12 @@
   $pageAuthor = "Nguyen Nhat Thanh";
   $bodyClass = "page-home";
   $currentPage = "home";
+
+  $selectedCode = isset($_GET['job_code']) ? trim($_GET['job_code']) : '';
+  $validCodes = ['VF001', 'VF002', 'VF003', 'VF004'];
+  if (!in_array($selectedCode, $validCodes, true)) {
+      $selectedCode = '';
+  }
   
   include 'header.inc';
   include 'nav.inc';
@@ -55,22 +61,23 @@
     </section>
 
     <!-- Search Section -->
-    <section class="search-section">
-      <div class="search-box">
-        <select class="search-input" aria-label="Select a job reference code">
+    <section class="search-section" id="search-section">
+      <form method="get" action="index.php#search-section" class="search-box">
+        <select name="job_code" class="search-input" aria-label="Select a job reference code">
           <option value="">Select Job Code...</option>
-          <option value="#VF001">VF001</option>
-          <option value="#VF002">VF002</option>
-          <option value="#VF003">VF003</option>
-          <option value="#VF004">VF004</option>
+          <option value="VF001" <?php if ($selectedCode === 'VF001') echo 'selected'; ?>>VF001</option>
+          <option value="VF002" <?php if ($selectedCode === 'VF002') echo 'selected'; ?>>VF002</option>
+          <option value="VF003" <?php if ($selectedCode === 'VF003') echo 'selected'; ?>>VF003</option>
+          <option value="VF004" <?php if ($selectedCode === 'VF004') echo 'selected'; ?>>VF004</option>
         </select>
 
-        <button class="search-button">Search</button>
-      </div>
+        <button type="submit" class="search-button">Search</button>
+      </form>
     </section>
 
     <!-- Jobs Section -->
     <section class="jobs-section">
+      <?php if ($selectedCode === '' || $selectedCode === 'VF001'): ?>
       <!-- JOB 1 TABLE -->
       <table class="job-table" id="VF001">
         <caption>(VF001) Job Details for E-Commerce UX/UI Front-End Developer</caption>
@@ -111,7 +118,9 @@
           </tr>
         </tbody>
       </table>
+      <?php endif; ?>
 
+      <?php if ($selectedCode === '' || $selectedCode === 'VF002'): ?>
       <!-- JOB 2 TABLE -->
       <table class="job-table" id="VF002">
         <caption>(VF002) Job Details for Digital Merchandising &amp; Catalogue Specialist </caption>
@@ -152,7 +161,9 @@
           </tr>
         </tbody>
       </table>
+      <?php endif; ?>
 
+      <?php if ($selectedCode === '' || $selectedCode === 'VF003'): ?>
       <!-- JOB 3 TABLE -->
       <table class="job-table" id="VF003">
         <caption>(VF003) Job Details for E-Commerce Data Analyst</caption>
@@ -193,7 +204,9 @@
           </tr>
         </tbody>
       </table>
+      <?php endif; ?>
 
+      <?php if ($selectedCode === '' || $selectedCode === 'VF004'): ?>
       <!-- JOB 4 TABLE -->
       <table class="job-table" id="VF004">
         <caption>(VF004) Job Details for Customer Experience CRM Manager</caption>
@@ -234,6 +247,7 @@
           </tr>
         </tbody>
       </table>
+      <?php endif; ?>
     </section>
 
     <!-- Career Banner Section  -->
