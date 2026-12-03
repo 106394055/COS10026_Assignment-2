@@ -2771,3 +2771,26 @@ html:has(.role-modal:target) {
         padding: 12px 16px;
     }
 }
+
+
+.page-home #main-content {
+    padding-bottom: 0px;
+}
+
+.page-home .jobs-section {
+    padding-bottom: 40px;
+}
+
+.page-home .banner {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .page-home #main-content {
+        padding-bottom: 24px;
+    }
+
+    .page-home .jobs-section {
+        padding-bottom: 24px;
+    }
+}
