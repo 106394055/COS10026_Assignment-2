@@ -31,7 +31,7 @@
             <ul class="site-footer__meta-links">
                 <li><a href="https://dovukhanhquynh.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none">Jira project</a></li>
                 <li><a href="https://github.com/106394055/COS10026_Web-Technology-Project">GitHub repository</a></li>
-                <li><a href="https://106394055.github.io/COS10026_Assignment-1/index.html">Live site</a></li>
+                <li><a href="http://localhost/COS10026_Assignment-2/index.php">Live site</a></li>
                 <li><a href="mailto:info@vinfast-digital-retail.example">Email</a></li>
             </ul>
         </div>
