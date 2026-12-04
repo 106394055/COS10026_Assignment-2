@@ -35,10 +35,26 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
-        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only
-        $db_error = true;
+        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only$db_error = true;
     }
     mysqli_close($conn);
+}
+
+// Helper: escape text safely and style standalone subheadings distinctly from body paragraphs
+function render_contribution_blocks($raw_text) {$lines = preg_split("/\r\n|\r|\n/", trim((string)$raw_text));$html  = "";
+
+    foreach ($lines as$line) {
+        $trimmed = trim($line);
+        if ($trimmed === "") {
+            continue;
+        }
+        $is_heading = (strlen($trimmed) <= 85 && substr($trimmed, -1) !== ".");
+        if ($is_heading) {$html .= '<h4 class="contrib-subheading">' . htmlspecialchars($trimmed) . '</h4>';
+        } else {
+            $html .= '<p class="contrib-para">' . htmlspecialchars($trimmed) . '</p>';
+        }
+    }
+    return $html;
 }
 
 include "header.inc";
@@ -63,7 +79,7 @@ include "nav.inc";
                     <div class="about-hero__team">
                         <p>THE TEAM</p>
                         <div class="team-avatars">
-<?php foreach ($members as $m) { ?>
+<?php foreach ($members as$m) { ?>
                             <span class="avatar"><?= htmlspecialchars($m["initials"]) ?></span>
 <?php } ?>
                         </div>
@@ -95,7 +111,7 @@ include "nav.inc";
                             <li><strong>Class:</strong> Saturday 7:00 AM - 10:00 AM</li>
                             <li><strong>Members:</strong>
                                 <ul>
-<?php foreach ($members as $m) { ?>
+<?php foreach ($members as$m) { ?>
                                     <li><?= htmlspecialchars($m["student_id"]) ?> - <?= htmlspecialchars($m["full_name"]) ?></li>
 <?php } ?>
                                 </ul>
@@ -120,40 +136,57 @@ include "nav.inc";
             <!-- section 2: team contributions -->
             <section class="about-section" id="team-contributions">
                 <h2 class="about-section__title">2. Team Contributions & Quotes</h2>
-                <p class="about-section__subtitle">What each of us built in Project Part 1 and Part 2, in our own words.</p>
+                <p class="about-section__subtitle">Click on a team member's photo to view their Project Part 1, Project Part 2 contributions, and personal quotes.</p>
 
                 <?php if ($db_error || count($members) === 0) { ?>
                 <p class="about-section__subtitle">Team contributions are temporarily unavailable. Please try again later.</p>
-<?php } else { ?>
+                <?php } else { ?>
                 <div class="team-grid">
-<?php foreach ($members as $m) { ?>
-                    <article class="team-card">
-                        <div class="team-card__header">
-<?php if (!empty($m["photo_path"])) { ?>
+                    <?php foreach ($members as$m) { ?>
+                    <details class="team-card">
+                        <summary class="team-card__header">
+                            <?php if (!empty($m["photo_path"])) { ?>
                             <img src="<?= htmlspecialchars($m["photo_path"]) ?>"
                                 alt="<?= htmlspecialchars($m["photo_alt"]) ?>" class="team-card__img">
-<?php } else { ?>
+                            <?php } else { ?>
                             <div class="team-card__img-placeholder"><?= htmlspecialchars($m["initials"]) ?></div>
-<?php } ?>
-                            <h3 class="team-card__name"><?= htmlspecialchars($m["full_name"]) ?></h3>
-                        </div>
+                            <?php } ?>
+                            <div class="team-card__overlay">
+                                <h3 class="team-card__name"><?= htmlspecialchars($m["full_name"]) ?></h3>
+                                <span class="team-card__toggle" aria-hidden="true">
+                                    <span class="toggle-open">View details +</span>
+                                    <span class="toggle-close">Hide details &minus;</span>
+                                </span>
+                            </div>
+                        </summary>
+
                         <div class="team-card__body">
                             <p class="team-card__role"><?= htmlspecialchars($m["role_title"]) ?></p>
-                            <p class="team-card__label">CONTRIBUTION - PROJECT PART 1:</p>
-                            <p class="team-card__text"><?= nl2br(htmlspecialchars($m["contribution_part1"])) ?></p>
-                            <p class="team-card__label">CONTRIBUTION - PROJECT PART 2:</p>
-                            <p class="team-card__text"><?= nl2br(htmlspecialchars($m["contribution_part2"])) ?></p>
+
+                            <div class="contrib-block contrib-block--part1">
+                                <span class="contrib-badge contrib-badge--part1">Project Part 1</span>
+                                <div class="contrib-content">
+                                    <?= render_contribution_blocks($m["contribution_part1"]) ?>
+                                </div>
+                            </div>
+
+                            <div class="contrib-block contrib-block--part2">
+                                <span class="contrib-badge contrib-badge--part2">Project Part 2</span>
+                                <div class="contrib-content">
+                                    <?= render_contribution_blocks($m["contribution_part2"]) ?>
+                                </div>
+                            </div>
+
                             <div class="team-card__quote-box">
-                                <p class="team-card__label">QUOTE (VIETNAMESE):</p>
+                                <span class="contrib-badge contrib-badge--quote">Personal Quote</span>
                                 <blockquote class="team-card__quote">"<?= htmlspecialchars($m["quote_vi"]) ?>"</blockquote>
-                                <p class="team-card__label">ENGLISH TRANSLATION:</p>
-                                <blockquote class="team-card__quote">"<?= htmlspecialchars($m["quote_en"]) ?>"</blockquote>
+                                <p class="team-card__quote-en">"<?= htmlspecialchars($m["quote_en"]) ?>"</p>
                             </div>
                         </div>
-                    </article>
-<?php } ?>
+                    </details>
+                    <?php } ?>
                 </div>
-<?php } ?>
+                <?php } ?>
             </section>
 
             <!-- section 3: how we work -->
