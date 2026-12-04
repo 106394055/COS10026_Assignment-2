@@ -140,9 +140,9 @@ include "nav.inc";
                         <div class="team-card__body">
                             <p class="team-card__role"><?= htmlspecialchars($m["role_title"]) ?></p>
                             <p class="team-card__label">CONTRIBUTION - PROJECT PART 1:</p>
-                            <p class="team-card__text"><?= htmlspecialchars($m["contribution_part1"]) ?></p>
+                            <p class="team-card__text"><?= nl2br(htmlspecialchars($m["contribution_part1"])) ?></p>
                             <p class="team-card__label">CONTRIBUTION - PROJECT PART 2:</p>
-                            <p class="team-card__text"><?= htmlspecialchars($m["contribution_part2"]) ?></p>
+                            <p class="team-card__text"><?= nl2br(htmlspecialchars($m["contribution_part2"])) ?></p>
                             <div class="team-card__quote-box">
                                 <p class="team-card__label">QUOTE (VIETNAMESE):</p>
                                 <blockquote class="team-card__quote">"<?= htmlspecialchars($m["quote_vi"]) ?>"</blockquote>
