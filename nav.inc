@@ -41,7 +41,7 @@ $vfNavRoleLabels = [
                     <div class="vf-account__menu">
                         <p class="vf-account__hint">Signed in as</p>
                         <p class="vf-account__name"><?= $vfNavEsc($vfNavName !== '' ? $vfNavName : 'User') ?></p>
-                        <p class="vf-account__role"><?= $vfNavEsc($vfNavRoleLabels[$vfNavRole]) ?></p>
+                        <p class="vf-account__role"><?= $vfNavEsc($vfNavRoleLabels[$vfNavRole] ?? $vfNavRole) ?></p>
                         <hr class="vf-account__divider">
                         <?php if (in_array($vfNavRole, ['super_admin', 'application_admin', 'jobs_admin'], true)): ?>
                             <a class="vf-account__link" href="manage.php">EOI Dashboard <span aria-hidden="true">›</span></a>
