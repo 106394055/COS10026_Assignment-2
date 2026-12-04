@@ -64,15 +64,12 @@ if (($_GET['logged_out'] ?? '') === '1') {
 $maxAttempts = 5;
 $lockoutDuration = 60;
 $lockoutUntil = (int) ($_SESSION['login_lockout_until'] ?? 0);
-
-// auth.php starts a secure session and provides the CSRF token shared with the form.
 vf_csrf_token();
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $token = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null;
     $enteredUser = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
     $enteredPass = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-
     if ($lockoutUntil > time()) {
         $loginError = 'Too many failed sign-in attempts. Please try again later.';
     } elseif (!vf_verify_csrf($token)) {
@@ -81,7 +78,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $loginError = 'Invalid username or password.';
     } else {
         require_once __DIR__ . '/db_connect.php';
-        // Role and account status are determined by the database, never by POST data.
         $stmt = mysqli_prepare($conn,
             'SELECT user_id, username, full_name, password_hash, role, account_status,
                     candidate_id
@@ -98,7 +94,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 mysqli_free_result($result);
             }
             mysqli_stmt_close($stmt);
-
             if (!$ok) {
                 error_log('Login: failed executing user lookup.');
                 $loginError = 'Authentication service is temporarily unavailable.';

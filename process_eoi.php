@@ -15,6 +15,11 @@ function sanitise_input($data)
     return $data;
 }
 
+function eoi_h($value): string
+{
+    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
 // Retrieve and sanitise POST inputs
 $jobRef        = isset($_POST["jobRef"]) ? sanitise_input($_POST["jobRef"]) : "";
 $firstName     = isset($_POST["firstName"]) ? sanitise_input($_POST["firstName"]) : "";
@@ -176,7 +181,7 @@ if (isset($_FILES["documentUpload"]) && !empty($_FILES["documentUpload"]["name"]
             continue;
         }
         if ($fileError !== UPLOAD_ERR_OK) {
-            $errors[] = "Error uploading file: " . htmlspecialchars($_FILES["documentUpload"]["name"][$i]);
+            $errors[] = "Error uploading file: " . $_FILES["documentUpload"]["name"][$i];
             continue;
         }
 
@@ -321,7 +326,7 @@ include 'nav.inc';
                 <p style="margin-bottom: 1rem;">Your application could not be processed because some fields did not meet our validation requirements:</p>
                 <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; line-height: 1.7;">
                     <?php foreach ($errors as $err): ?>
-                        <li><?php echo $err; ?></li>
+                        <li><?php echo eoi_h($err); ?></li>
                     <?php endforeach; ?>
                 </ul>
                 <a href="apply.php" class="btn btn--primary">← Back to Application Form</a>
@@ -330,7 +335,7 @@ include 'nav.inc';
         <?php elseif (!empty($dbError)): ?>
             <div class="card" style="border-left: 5px solid #dc2626; padding: 2rem;">
                 <h2 style="color: #dc2626; margin-bottom: 1rem;">System Error</h2>
-                <p style="margin-bottom: 1.5rem;"><?php echo htmlspecialchars($dbError); ?></p>
+                <p style="margin-bottom: 1.5rem;"><?php echo eoi_h($dbError); ?></p>
                 <a href="apply.php" class="btn btn--secondary">← Return to Form</a>
             </div>
 
@@ -338,12 +343,12 @@ include 'nav.inc';
             <div class="card" style="border-left: 5px solid #16a34a; padding: 2rem;">
                 <h2 style="color: #16a34a; margin-bottom: 0.75rem;">Application Submitted Successfully!</h2>
                 <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-                    Thank you, <strong><?php echo $firstName . " " . $lastName; ?></strong>. Your Expression of Interest has been recorded.
+                    Thank you, <strong><?php echo eoi_h($firstName . " " . $lastName); ?></strong>. Your Expression of Interest has been recorded.
                 </p>
 
                 <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.5rem;">
                     <p style="margin: 0; font-size: 1.15rem;">
-                        Your Application Reference (EOI Number): <strong style="color: #0b5fff; font-size: 1.35rem;">#<?php echo $eoiNumber; ?></strong>
+                        Your Application Reference (EOI Number): <strong style="color: #0b5fff; font-size: 1.35rem;">#<?php echo eoi_h((string) $eoiNumber); ?></strong>
                     </p>
                     <p style="margin: 0.35rem 0 0; font-size: 0.9rem; color: #4b5563;">
                         Please save this EOI number for future inquiries. Current status: <strong>New</strong>.
@@ -352,16 +357,16 @@ include 'nav.inc';
 
                 <h3 style="margin-bottom: 0.75rem;">Submitted Details Summary</h3>
                 <ul style="margin-left: 1.25rem; margin-bottom: 1.75rem; line-height: 1.8;">
-                    <li><strong>Job Reference:</strong> <?php echo $jobRef; ?></li>
-                    <li><strong>Full Name:</strong> <?php echo $firstName . " " . $lastName; ?></li>
-                    <li><strong>Date of Birth:</strong> <?php echo $dob; ?></li>
-                    <li><strong>Gender:</strong> <?php echo ucfirst($gender); ?></li>
-                    <li><strong>Email:</strong> <?php echo $email; ?></li>
-                    <li><strong>Phone:</strong> <?php echo $phoneDigits; ?></li>
-                    <li><strong>Address:</strong> <?php echo $streetAddress . ", " . $suburb . ", " . $state . " " . $postcode; ?></li>
-                    <li><strong>Skills:</strong> <?php echo implode(", ", $skillsClean); ?></li>
-                    <li><strong>Other Skills:</strong> <?php echo $otherSkillsStr; ?></li>
-                    <li><strong>Uploaded Documents:</strong> <?php echo $documentsStr; ?></li>
+                    <li><strong>Job Reference:</strong> <?php echo eoi_h($jobRef); ?></li>
+                    <li><strong>Full Name:</strong> <?php echo eoi_h($firstName . " " . $lastName); ?></li>
+                    <li><strong>Date of Birth:</strong> <?php echo eoi_h($dob); ?></li>
+                    <li><strong>Gender:</strong> <?php echo eoi_h(ucfirst($gender)); ?></li>
+                    <li><strong>Email:</strong> <?php echo eoi_h($email); ?></li>
+                    <li><strong>Phone:</strong> <?php echo eoi_h($phoneDigits); ?></li>
+                    <li><strong>Address:</strong> <?php echo eoi_h($streetAddress . ", " . $suburb . ", " . $state . " " . $postcode); ?></li>
+                    <li><strong>Skills:</strong> <?php echo eoi_h(implode(", ", $skillsClean)); ?></li>
+                    <li><strong>Other Skills:</strong> <?php echo eoi_h($otherSkillsStr); ?></li>
+                    <li><strong>Uploaded Documents:</strong> <?php echo eoi_h($documentsStr); ?></li>
                 </ul>
 
                 <div style="display: flex; gap: 1rem; flex-wrap: wrap;">

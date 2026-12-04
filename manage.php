@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File: manage.php
  * Author: Nguyen Nhat Thanh (106394055)
@@ -28,7 +29,8 @@ function e(string $value): string
 
 // Handle POST logout with the existing form, but shared secure session cleanup.
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
-    && ($_POST['post_action'] ?? '') === 'logout') {
+    && ($_POST['post_action'] ?? '') === 'logout'
+) {
     $token = is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null;
     if (!vf_verify_csrf($token)) {
         http_response_code(403);
@@ -81,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$dbError) {
     $postAction     = isset($_POST['post_action']) && is_string($_POST['post_action']) ? $_POST['post_action'] : '';
     $submittedToken = isset($_POST['csrf_token']) && is_string($_POST['csrf_token']) ? $_POST['csrf_token'] : '';
 
-    if (!hash_equals($_SESSION['csrf_token'], $submittedToken)) {
+    if (!vf_verify_csrf($submittedToken)) {
         $feedbackType = 'error';
         $feedbackMsg  = 'Invalid security token. Please reload the page and try again.';
     } elseif ($postAction === 'update_status') {
@@ -967,7 +969,7 @@ require __DIR__ . '/nav.inc';
             <!-- 1. List All EOIs & List by Job Reference -->
             <article class="control-card">
                 <div>
-                    <span class="control-card__tag">Query 1 &amp; 2 · Browse &amp; Filter</span>
+                    <span class="control-card__tag">Query 1 & 2 · Browse & Filter</span>
                     <h2>List EOIs (All or by Job Reference)</h2>
                     <p class="control-card__desc">Display all submitted EOIs or filter applications for a specific VinFast job reference code.</p>
 
@@ -978,7 +980,7 @@ require __DIR__ . '/nav.inc';
                             <select id="filter-job-ref" name="job_ref">
                                 <option value="">-- Select a Job Reference --</option>
                                 <?php foreach ($jobRefOptions as $code => $label): ?>
-                                    <option value="<?= e($code) ?>"<?= ($filterJobRef === $code) ? ' selected' : '' ?>><?= e($label) ?></option>
+                                    <option value="<?= e($code) ?>" <?= ($filterJobRef === $code) ? ' selected' : '' ?>><?= e($label) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -988,22 +990,22 @@ require __DIR__ . '/nav.inc';
                                 <label for="job-sort-by">Sort Results By</label>
                                 <select id="job-sort-by" name="sort_by">
                                     <?php foreach ($allowedSortFields as $fieldKey => $fieldLabel): ?>
-                                        <option value="<?= e($fieldKey) ?>"<?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
+                                        <option value="<?= e($fieldKey) ?>" <?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="field-group">
                                 <label for="job-sort-dir">Order</label>
                                 <select id="job-sort-dir" name="sort_dir">
-                                    <option value="ASC"<?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending (A–Z / 1–9)</option>
-                                    <option value="DESC"<?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending (Z–A / 9–1)</option>
+                                    <option value="ASC" <?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending (A–Z / 1–9)</option>
+                                    <option value="DESC" <?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending (Z–A / 9–1)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="btn-row">
                             <button type="submit" class="btn btn--primary">List by Job Reference</button>
-                            <a href="manage.php?action=all&amp;sort_by=<?= urlencode($sortBy) ?>&amp;sort_dir=<?= urlencode($sortDir) ?>" class="btn btn--secondary">List All EOIs</a>
+                            <a href="manage.php?action=all&sort_by=<?= urlencode($sortBy) ?>&sort_dir=<?= urlencode($sortDir) ?>" class="btn btn--secondary">List All EOIs</a>
                         </div>
                     </form>
                 </div>
@@ -1022,12 +1024,12 @@ require __DIR__ . '/nav.inc';
                             <div class="field-group">
                                 <label for="search-first-name">First Name</label>
                                 <input type="text" id="search-first-name" name="first_name" maxlength="20"
-                                       placeholder="e.g. Minh" value="<?= e($filterFirstName) ?>">
+                                    placeholder="e.g. Minh" value="<?= e($filterFirstName) ?>">
                             </div>
                             <div class="field-group">
                                 <label for="search-last-name">Last Name</label>
                                 <input type="text" id="search-last-name" name="last_name" maxlength="20"
-                                       placeholder="e.g. Nguyen" value="<?= e($filterLastName) ?>">
+                                    placeholder="e.g. Nguyen" value="<?= e($filterLastName) ?>">
                             </div>
                         </div>
 
@@ -1036,15 +1038,15 @@ require __DIR__ . '/nav.inc';
                                 <label for="name-sort-by">Sort Results By</label>
                                 <select id="name-sort-by" name="sort_by">
                                     <?php foreach ($allowedSortFields as $fieldKey => $fieldLabel): ?>
-                                        <option value="<?= e($fieldKey) ?>"<?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
+                                        <option value="<?= e($fieldKey) ?>" <?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="field-group">
                                 <label for="name-sort-dir">Order</label>
                                 <select id="name-sort-dir" name="sort_dir">
-                                    <option value="ASC"<?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending (A–Z / 1–9)</option>
-                                    <option value="DESC"<?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending (Z–A / 9–1)</option>
+                                    <option value="ASC" <?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending (A–Z / 1–9)</option>
+                                    <option value="DESC" <?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending (Z–A / 9–1)</option>
                                 </select>
                             </div>
                         </div>
@@ -1078,7 +1080,7 @@ require __DIR__ . '/nav.inc';
                             <div class="field-group">
                                 <label for="status-eoi-number">EOI Number</label>
                                 <input type="number" id="status-eoi-number" name="eoi_number" min="1" step="1"
-                                       placeholder="e.g. 1" required>
+                                    placeholder="e.g. 1" required>
                             </div>
                             <div class="field-group">
                                 <label for="status-new-value">New Status</label>
@@ -1163,7 +1165,7 @@ require __DIR__ . '/nav.inc';
                         <label for="quick-sort-by">Sort Field</label>
                         <select id="quick-sort-by" name="sort_by">
                             <?php foreach ($allowedSortFields as $fieldKey => $fieldLabel): ?>
-                                <option value="<?= e($fieldKey) ?>"<?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
+                                <option value="<?= e($fieldKey) ?>" <?= ($sortBy === $fieldKey) ? ' selected' : '' ?>><?= e($fieldLabel) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -1171,8 +1173,8 @@ require __DIR__ . '/nav.inc';
                     <div class="sort-bar__field">
                         <label for="quick-sort-dir">Direction</label>
                         <select id="quick-sort-dir" name="sort_dir">
-                            <option value="ASC"<?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending</option>
-                            <option value="DESC"<?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending</option>
+                            <option value="ASC" <?= ($sortDir === 'ASC') ? ' selected' : '' ?>>Ascending</option>
+                            <option value="DESC" <?= ($sortDir === 'DESC') ? ' selected' : '' ?>>Descending</option>
                         </select>
                     </div>
 
@@ -1195,7 +1197,7 @@ require __DIR__ . '/nav.inc';
                                 <th scope="col">Applicant</th>
                                 <th scope="col">Contact</th>
                                 <th scope="col">Address</th>
-                                <th scope="col">Skills &amp; Documents</th>
+                                <th scope="col">Skills & Documents</th>
                                 <th scope="col">Current Status</th>
                                 <th scope="col">Change Status</th>
                             </tr>
@@ -1206,70 +1208,72 @@ require __DIR__ . '/nav.inc';
                                 $statusText = (string) $row['status'];
                                 $statusSlug = strtolower($statusText);
                             ?>
-                            <tr>
-                                <td><span class="eoi-id-badge">#<?= $eoiId ?></span></td>
-                                <td><span class="job-ref-pill"><?= e((string) $row['job_ref']) ?></span></td>
-                                <td>
-                                    <strong><?= e((string) $row['first_name'] . ' ' . (string) $row['last_name']) ?></strong>
-                                    <span class="cell-sub">DOB: <?= e((string) $row['dob']) ?></span>
-                                    <span class="cell-sub">Gender: <?= e(ucfirst((string) $row['gender'])) ?></span>
-                                </td>
-                                <td>
-                                    <a href="mailto:<?= e((string) $row['email']) ?>"><?= e((string) $row['email']) ?></a>
-                                    <span class="cell-sub">Tel: <?= e((string) $row['phone']) ?></span>
-                                </td>
-                                <td>
-                                    <?= e((string) $row['street_address']) ?>
-                                    <span class="cell-sub"><?= e((string) $row['suburb'] . ', ' . (string) $row['state'] . ' ' . (string) $row['postcode']) ?></span>
-                                </td>
-                                <td>
-                                    <strong>Primary:</strong> <?= e((string) $row['primary_skill']) ?>
-                                    <span class="cell-sub"><strong>Additional:</strong> <?= e((string) ($row['additional_skills'] ?? 'None')) ?></span>
-                                    <?php if (!empty($row['other_skills']) && $row['other_skills'] !== 'None'): ?>
-                                        <span class="cell-sub"><strong>Other:</strong> <?= e((string) $row['other_skills']) ?></span>
-                                    <?php endif; ?>
-                                    <?php if (!empty($row['documents']) && $row['documents'] !== 'None'):
-                                        $docItems = array_filter(array_map('trim', explode(',', (string) $row['documents'])));
-                                    ?>
-                                        <span class="cell-sub"><strong>Docs:</strong>
-                                            <?php foreach ($docItems as $idx => $docName):
-                                                $safeDocBase = basename($docName);
-                                                $docDiskPath = __DIR__ . '/uploads/' . $safeDocBase;
-                                                if ($idx > 0) { echo ', '; }
-                                                if ($safeDocBase !== '' && is_file($docDiskPath)): ?>
-                                                    <a href="uploads/<?= e(rawurlencode($safeDocBase)) ?>" target="_blank" rel="noopener"><?= e($safeDocBase) ?></a>
-                                                <?php else: ?>
-                                                    <?= e($docName) ?>
+                                <tr>
+                                    <td><span class="eoi-id-badge">#<?= $eoiId ?></span></td>
+                                    <td><span class="job-ref-pill"><?= e((string) $row['job_ref']) ?></span></td>
+                                    <td>
+                                        <strong><?= e((string) $row['first_name'] . ' ' . (string) $row['last_name']) ?></strong>
+                                        <span class="cell-sub">DOB: <?= e((string) $row['dob']) ?></span>
+                                        <span class="cell-sub">Gender: <?= e(ucfirst((string) $row['gender'])) ?></span>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:<?= e((string) $row['email']) ?>"><?= e((string) $row['email']) ?></a>
+                                        <span class="cell-sub">Tel: <?= e((string) $row['phone']) ?></span>
+                                    </td>
+                                    <td>
+                                        <?= e((string) $row['street_address']) ?>
+                                        <span class="cell-sub"><?= e((string) $row['suburb'] . ', ' . (string) $row['state'] . ' ' . (string) $row['postcode']) ?></span>
+                                    </td>
+                                    <td>
+                                        <strong>Primary:</strong> <?= e((string) $row['primary_skill']) ?>
+                                        <span class="cell-sub"><strong>Additional:</strong> <?= e((string) ($row['additional_skills'] ?? 'None')) ?></span>
+                                        <?php if (!empty($row['other_skills']) && $row['other_skills'] !== 'None'): ?>
+                                            <span class="cell-sub"><strong>Other:</strong> <?= e((string) $row['other_skills']) ?></span>
+                                        <?php endif; ?>
+                                        <?php if (!empty($row['documents']) && $row['documents'] !== 'None'):
+                                            $docItems = array_filter(array_map('trim', explode(',', (string) $row['documents'])));
+                                        ?>
+                                            <span class="cell-sub"><strong>Docs:</strong>
+                                                <?php foreach ($docItems as $idx => $docName):
+                                                    $safeDocBase = basename($docName);
+                                                    $docDiskPath = __DIR__ . '/uploads/' . $safeDocBase;
+                                                    if ($idx > 0) {
+                                                        echo ', ';
+                                                    }
+                                                    if ($safeDocBase !== '' && is_file($docDiskPath)): ?>
+                                                        <a href="uploads/<?= e(rawurlencode($safeDocBase)) ?>" target="_blank" rel="noopener"><?= e($safeDocBase) ?></a>
+                                                    <?php else: ?>
+                                                        <?= e($docName) ?>
                                                 <?php endif;
-                                            endforeach; ?>
-                                        </span>
-                                    <?php endif; ?>
-                                </td>
-                                <td>
-                                    <span class="status-pill status-pill--<?= e($statusSlug) ?>"><?= e($statusText) ?></span>
-                                </td>
-                                <td>
-                                    <form class="inline-status-form" method="post" action="manage.php">
-                                        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-                                        <input type="hidden" name="post_action" value="update_status">
-                                        <input type="hidden" name="eoi_number" value="<?= $eoiId ?>">
-                                        <input type="hidden" name="action" value="<?= e($queryMode) ?>">
-                                        <input type="hidden" name="job_ref" value="<?= e($filterJobRef) ?>">
-                                        <input type="hidden" name="first_name" value="<?= e($filterFirstName) ?>">
-                                        <input type="hidden" name="last_name" value="<?= e($filterLastName) ?>">
-                                        <input type="hidden" name="sort_by" value="<?= e($sortBy) ?>">
-                                        <input type="hidden" name="sort_dir" value="<?= e($sortDir) ?>">
+                                                endforeach; ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <span class="status-pill status-pill--<?= e($statusSlug) ?>"><?= e($statusText) ?></span>
+                                    </td>
+                                    <td>
+                                        <form class="inline-status-form" method="post" action="manage.php">
+                                            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+                                            <input type="hidden" name="post_action" value="update_status">
+                                            <input type="hidden" name="eoi_number" value="<?= $eoiId ?>">
+                                            <input type="hidden" name="action" value="<?= e($queryMode) ?>">
+                                            <input type="hidden" name="job_ref" value="<?= e($filterJobRef) ?>">
+                                            <input type="hidden" name="first_name" value="<?= e($filterFirstName) ?>">
+                                            <input type="hidden" name="last_name" value="<?= e($filterLastName) ?>">
+                                            <input type="hidden" name="sort_by" value="<?= e($sortBy) ?>">
+                                            <input type="hidden" name="sort_dir" value="<?= e($sortDir) ?>">
 
-                                        <label class="sr-only" for="row-status-<?= $eoiId ?>">Status for EOI #<?= $eoiId ?></label>
-                                        <select id="row-status-<?= $eoiId ?>" name="new_status">
-                                            <?php foreach ($validStatuses as $stOption): ?>
-                                                <option value="<?= e($stOption) ?>"<?= ($statusText === $stOption) ? ' selected' : '' ?>><?= e($stOption) ?></option>
-                                            <?php endforeach; ?>
-                                        </select>
-                                        <button type="submit">Save</button>
-                                    </form>
-                                </td>
-                            </tr>
+                                            <label class="sr-only" for="row-status-<?= $eoiId ?>">Status for EOI #<?= $eoiId ?></label>
+                                            <select id="row-status-<?= $eoiId ?>" name="new_status">
+                                                <?php foreach ($validStatuses as $stOption): ?>
+                                                    <option value="<?= e($stOption) ?>" <?= ($statusText === $stOption) ? ' selected' : '' ?>><?= e($stOption) ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <button type="submit">Save</button>
+                                        </form>
+                                    </td>
+                                </tr>
                             <?php endforeach; ?>
                         </tbody>
                     </table>
