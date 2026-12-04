@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS `eoi` (
   `postcode` VARCHAR(4) NOT NULL,
   `street_address` VARCHAR(40) NOT NULL,
   `suburb` VARCHAR(40) NOT NULL,
-  `primary_skill` VARCHAR(50) NOT NULL,
+  `skills` VARCHAR(50) NOT NULL,
   `additional_skills` VARCHAR(255) DEFAULT NULL,
   `other_skills` TEXT DEFAULT NULL,
   `documents` VARCHAR(255) DEFAULT NULL,
