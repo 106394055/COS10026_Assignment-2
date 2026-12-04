@@ -1,7 +1,7 @@
 <!-- Filename: footer.inc | Author: Do Vu Khanh Quynh | Description: Shared chatbot widget and site footer -->
 <!-- Floating VF Chatbot Widget -->
 <div class="site-bot">
-    <details class="site-bot__Widget">
+    <details class="site-bot__widget">
         <summary class="site-bot__trigger">
             <img src="images/Home/Vinfast_chatbot.png" alt="Chatbot Icon" width="48" height="48">
             <span class="site-bot__badge">Ask VF Bot</span>
