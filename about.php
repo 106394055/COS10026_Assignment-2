@@ -1,17 +1,10 @@
 <?php
-/*
- * about.php - Team HCPS About page (Project Part 2)
- * Team contributions are loaded from the `about` table in MySQL.
- * Shared layout comes from header.inc / nav.inc / footer.inc.
- */
 $pageTitle       = "VinFast About page";
 $pageDescription = "Meet Team HCPS, the four Swinburne students who designed and built the VinFast Digital Retail careers website.";
 $currentPage     = "about";
 $htmlClass       = "no-js";
 
-require_once "db_connect.php";   // shared connection by the team: gives us $conn (settings.php holds the credentials)
-
-// ---- Query: all members, in display order --------------------------------
+require_once "db_connect.php";   
 $members  = array();
 $db_error = (!isset($conn) || !($conn instanceof mysqli));
 
@@ -19,10 +12,7 @@ if (!$db_error) {
     $query = "SELECT member_id, student_id, full_name, initials, photo_path, photo_alt,
                      role_title, contribution_part1, contribution_part2, quote_vi, quote_en
               FROM about
-              ORDER BY display_order ASC";   // no user input in this query, so no injection risk
-
-    // PHP 8.1+ may throw an exception instead of returning false on a failed query,
-    // so both cases are handled: the visitor only ever sees a friendly message.
+              ORDER BY display_order ASC";
     try {
         $result = mysqli_query($conn, $query);
 
@@ -35,13 +25,12 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
-        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only
+        error_log("about.php query failed: " . $e->getMessage()); 
         $db_error = true;
     }
     mysqli_close($conn);
 }
 
-// Helper: escape text safely and style standalone subheadings distinctly from body paragraphs
 function render_contribution_blocks($raw_text) {$lines = preg_split("/\r\n|\r|\n/", trim((string)$raw_text));$html  = "";
 
     foreach ($lines as$line) {
@@ -317,7 +306,6 @@ include "nav.inc";
             <!-- section 6: acknowledgement -->
             <section class="about-section" id="acknowledgement">
                 <div class="ack-layout">
-                    <!-- left column: text -->
                     <div class="ack-text">
                         <h2 class="about-section__title">Acknowledgement of Country</h2>
                         <div class="ack-content">
@@ -342,9 +330,7 @@ include "nav.inc";
                         </div>
                     </div>
 
-                    <!-- right column: logo -->
                     <div class="ack-visual">
-                        <!-- note: add swinburne logo png to the images folder -->
                         <img src="images/About/swinburne-coverbook.jpg"
                             alt="Swinburne University of Technology Cover Book" class="ack-logo-img">
                     </div>
