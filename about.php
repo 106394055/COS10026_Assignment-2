@@ -1,17 +1,16 @@
 <?php
-/*
- * about.php - Team HCPS About page (Project Part 2)
- * Team contributions are loaded from the `about` table in MySQL.
- * Shared layout comes from header.inc / nav.inc / footer.inc.
- */
 $pageTitle       = "VinFast About page";
 $pageDescription = "Meet Team HCPS, the four Swinburne students who designed and built the VinFast Digital Retail careers website.";
 $currentPage     = "about";
 $htmlClass       = "no-js";
 
+<<<<<<< HEAD
 require_once "db_connect.php";
 
 // ---- Query: all members, in display order --------------------------------
+=======
+require_once "db_connect.php";   
+>>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
 $members  = array();
 $db_error = (!isset($conn) || !($conn instanceof mysqli));
 
@@ -20,7 +19,10 @@ if (!$db_error) {
                      role_title, contribution_part1, contribution_part2, quote_vi, quote_en
               FROM about
               ORDER BY display_order ASC";
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
     try {
         $result = mysqli_query($conn, $query);
 
@@ -33,7 +35,11 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
+<<<<<<< HEAD
         error_log("about.php query failed: " . $e->getMessage());
+=======
+        error_log("about.php query failed: " . $e->getMessage()); 
+>>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
         $db_error = true;
     }
     mysqli_close($conn);
@@ -313,7 +319,6 @@ include "nav.inc";
             <!-- section 6: acknowledgement -->
             <section class="about-section" id="acknowledgement">
                 <div class="ack-layout">
-                    <!-- left column: text -->
                     <div class="ack-text">
                         <h2 class="about-section__title">Acknowledgement of Country</h2>
                         <div class="ack-content">
@@ -338,7 +343,6 @@ include "nav.inc";
                         </div>
                     </div>
 
-                    <!-- right column: logo -->
                     <div class="ack-visual">
                         <img src="images/About/swinburne-coverbook.jpg"
                             alt="Swinburne University of Technology Cover Book" class="ack-logo-img">
