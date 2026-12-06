@@ -112,8 +112,7 @@ function vf_auth_service_unavailable(): never
     exit('Authentication service is temporarily unavailable.');
 }
 
- * @return array<string, mixed>|null
- */
+/** @return array<string, mixed>|null */
 function vf_current_user(): ?array
 {
     $id = filter_var($_SESSION['user_id'] ?? $_SESSION['admin_user_id'] ?? null,
