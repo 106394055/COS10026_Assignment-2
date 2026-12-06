@@ -859,7 +859,6 @@ dd {
 
 /* C.1 Hero & CSS-Only Slideshow */
 .page-jobs .hero {
-    /* Same blue gradient used by the Apply page; full-width only for Jobs hero. */
     background: linear-gradient(135deg, #0a1f4d 0%, #0b5fff 100%);
     color: #ffffff;
     padding-top: clamp(40px, 4.5vw, 56px);
@@ -2875,11 +2874,6 @@ html:has(.role-modal:target) {
     }
 }
 
-/* ===========================================================
-   Jobs page — fix the How to Apply responsive layout.
-   The original 1fr auto grid squeezed the steps beside the CTA.
-   Scoped to .page-jobs so Home, Apply and About stay unchanged.
-   =========================================================== */
 @media (max-width: 1200px) {
     .page-jobs .how-to__body {
         grid-template-columns: minmax(0, 1fr);

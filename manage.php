@@ -963,7 +963,7 @@ require __DIR__ . '/nav.inc';
             <p class="manage-alert manage-alert--<?= e($feedbackType) ?>" role="status"><?= e($feedbackMsg) ?></p>
         <?php endif; ?>
 
-        <!-- HR Manager Query & Action Controls (Zero JavaScript) -->
+        <!-- HR Manager Query & Action Controls -->
         <section class="controls-grid" aria-label="HR Manager Query and Action Tools">
 
             <!-- 1. List All EOIs & List by Job Reference -->

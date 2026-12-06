@@ -1,9 +1,4 @@
 <?php
-/**
- * Role-aware top navigation — visual links only.
- * Actual permissions are checked by protected PHP pages using auth.php.
- * header.inc starts the session before HTML output.
- */
 $vfNavRole = (string) ($_SESSION['role'] ?? '');
 $vfNavUserId = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1],
@@ -21,7 +16,7 @@ $vfNavRoleLabels = [
     'candidate' => 'Candidate',
 ];
 ?>
-<!-- Role-aware navigation, retaining existing shared links and classes -->
+
 <nav class="site-nav" aria-label="Main Navigation">
     <ul>
         <li><a href="index.php" <?= ($currentPage ?? '') === 'home' ? 'aria-current="page"' : '' ?>>Home</a></li>

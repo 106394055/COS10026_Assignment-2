@@ -1,5 +1,4 @@
 <?php
-// Block direct URL access
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: apply.php");
     exit();
@@ -20,7 +19,6 @@ function eoi_h($value): string
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// Retrieve and sanitise POST inputs
 $jobRef        = is_string($_POST["jobRef"] ?? null) ? sanitise_input($_POST["jobRef"]) : "";
 $firstName     = is_string($_POST["firstName"] ?? null) ? sanitise_input($_POST["firstName"]) : "";
 $lastName      = is_string($_POST["lastName"] ?? null) ? sanitise_input($_POST["lastName"]) : "";
@@ -42,7 +40,6 @@ foreach ($skillsRaw as $skill) {
     }
 }
 
-// Server-side validation
 $errors = [];
 
 $validJobRefs = ["VF001", "VF002", "VF003", "VF004"];
@@ -141,7 +138,6 @@ if (empty($suburb)) {
     $errors[] = "Suburb/Town must not exceed 40 characters.";
 }
 
-// Validate Skills checkboxes (at least 1 skill must be selected)
 $validSkills = [
     "HTML/CSS",
     "UI/UX Design",
@@ -170,7 +166,6 @@ if (strlen($otherSkills) > 200) {
     $errors[] = "Other Skills description must not exceed 200 characters.";
 }
 
-// Validate uploaded files if provided
 $uploadedFileNames = [];
 if (isset($_FILES["documentUpload"]) && !empty($_FILES["documentUpload"]["name"][0])) {
     $allowedExtensions = ["pdf", "doc", "docx", "jpg", "png"];
@@ -204,7 +199,6 @@ if (isset($_FILES["documentUpload"]) && !empty($_FILES["documentUpload"]["name"]
     }
 }
 
-// Create table if not exists & insert record
 $eoiNumber = null;
 $dbError = "";
 
@@ -222,8 +216,6 @@ if (empty($errors)) {
         }
     }
 
-    // Map the selected skills onto the three existing EOI columns.
-    // The first checked skill is primary; the rest are additional.
     $primarySkill = $skillsClean[0];
     $additionalSkills = count($skillsClean) > 1
         ? implode(", ", array_slice($skillsClean, 1))
@@ -301,7 +293,6 @@ if (isset($conn) && $conn instanceof mysqli) {
     mysqli_close($conn);
 }
 
-// Page layout variables
 $pageTitle = (empty($errors) && empty($dbError)) ? "Application Submitted - VinFast" : "Application Error - VinFast";
 $pageDescription = "Expression of Interest submission status at VinFast.";
 $pageAuthor = "Do Vu Khanh Quynh";
@@ -313,7 +304,6 @@ include 'header.inc';
 include 'nav.inc';
 ?>
 
-<!-- Main Content Area -->
 <main id="main">
     <section class="hero-banner">
         <div class="container hero-content">
