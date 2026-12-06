@@ -1,6 +1,4 @@
 <?php
-// Start the shared authentication session BEFORE any HTML output.
-// This initializes session state only; protected pages still enforce permissions.
 require_once __DIR__ . "/auth.php";
 ?>
 <!DOCTYPE html>
@@ -22,7 +20,6 @@ require_once __DIR__ . "/auth.php";
     <link rel="icon" href="images/Home/Vinfast_logo.png?v=2" type="image/png">
     <?php if (isset($extraHead)) echo $extraHead; ?>
 
-    <!-- Shared My Account dropdown styling; does not change other page layouts. -->
     <style>
     .site-header { position: relative; z-index: 100; }
     .site-nav .vf-account { position: relative; }
@@ -98,10 +95,8 @@ require_once __DIR__ . "/auth.php";
         <div class="<?php echo $wrapperClass; ?>">
         <?php endif; ?>
 
-        <!-- Skip link for Accessibility -->
         <a class="skip-link" href="#main">Skip to main content</a>
 
-        <!-- Header -->
         <header class="site-header">
             <div class="container site-header__inner">
                 <a class="site-brand" href="index.php">
