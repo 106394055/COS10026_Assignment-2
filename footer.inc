@@ -30,7 +30,7 @@
             <p class="site-footer__copy">© 2026 Team HCPS. Student project, not affiliated with VinFast. All roles are fictional.</p>
             <ul class="site-footer__meta-links">
                 <li><a href="https://dovukhanhquynh.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=none">Jira project</a></li>
-                <li><a href="https://github.com/106394055/COS10026_Web-Technology-Project">GitHub repository</a></li>
+                <li><a href="https://github.com/106394055/COS10026_Assignment-2">GitHub repository</a></li>
                 <li><a href="index.php">Live site</a></li>
                 <li><a href="mailto:info@vinfast-digital-retail.example">Email</a></li>
             </ul>

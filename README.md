@@ -110,7 +110,7 @@ Before running the project, ensure that the following software is installed:
 Open a terminal and run:
 
 ```bash
-git clone https://github.com/106394055/COS10026_Web-Technology-Project.git
+git clone https://github.com/106394055/COS10026_Assignment-2.git
 ```
 
 Alternatively, download the repository as a ZIP file from GitHub and extract it into the XAMPP `htdocs` directory.
