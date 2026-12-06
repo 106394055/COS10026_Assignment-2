@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "VinFast Home page";
-$pageDesc = "Explore careers and opportunities at VinFast.";
+$pageDescription = "Explore careers and opportunities at VinFast.";
 $pageAuthor = "Nguyen Nhat Thanh";
 $bodyClass = "page-home";
 $currentPage = "home";
@@ -15,7 +15,7 @@ include 'header.inc';
 include 'nav.inc';
 ?>
 
-<main>
+<main id="main">
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-content">
