@@ -4,13 +4,9 @@ $pageDescription = "Meet Team HCPS, the four Swinburne students who designed and
 $currentPage     = "about";
 $htmlClass       = "no-js";
 
-<<<<<<< HEAD
 require_once "db_connect.php";
 
 // ---- Query: all members, in display order --------------------------------
-=======
-require_once "db_connect.php";   
->>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
 $members  = array();
 $db_error = (!isset($conn) || !($conn instanceof mysqli));
 
@@ -19,10 +15,6 @@ if (!$db_error) {
                      role_title, contribution_part1, contribution_part2, quote_vi, quote_en
               FROM about
               ORDER BY display_order ASC";
-<<<<<<< HEAD
-
-=======
->>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
     try {
         $result = mysqli_query($conn, $query);
 
@@ -35,11 +27,7 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
-<<<<<<< HEAD
         error_log("about.php query failed: " . $e->getMessage());
-=======
-        error_log("about.php query failed: " . $e->getMessage()); 
->>>>>>> 5854c53f4293b48b253f402e7e221299eb58c7dc
         $db_error = true;
     }
     mysqli_close($conn);
