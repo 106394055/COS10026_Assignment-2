@@ -1,8 +1,6 @@
 <?php
 /**
  * VinFast Digital Retail — multi-role login handler (SCRUM-87).
- * Integrated with auth.php and the existing styled login.php template.
- * Public registration is NOT enabled by this change.
  */
 require_once __DIR__ . '/auth.php';
 

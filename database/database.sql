@@ -1,17 +1,4 @@
 -- VINFAST / COS10026 - database/database.sql
--- Step 6.4: Staff-only baseline for NEW local installations.
--- Matched to vinfast_db.sql (structure-only export on Dec 1, 2026).
--- STAFF-ONLY. No public registration or Candidates table.
--- IMPORTANT: This is NOT an application-data synchronization script.
--- Existing database tables are NOT rebuilt: CREATE TABLE IF NOT EXISTS leaves
--- existing schemas unchanged. Review / backup before first import.
--- NO DROP TABLE, TRUNCATE, REPLACE INTO, UPDATE or DELETE statements.
--- Seed rows for jobs and the assessment-only admin use INSERT IGNORE.
--- No real applicant EOIs, local staff passwords, or team contributions are exported.
--- The team will exchange EOI updates as carefully reviewed data-only exports.
--- The public assessment account (admin/admin) must NEVER be deployed to production.
-
--- Database Initialization
 -- Consolidated by: Do Vu Khanh Quynh
 
 CREATE DATABASE IF NOT EXISTS `vinfast_db`
@@ -47,7 +34,9 @@ CREATE TABLE IF NOT EXISTS `users` (
 INSERT IGNORE INTO `users`
   (`username`, `full_name`, `email`, `password_hash`, `role`, `account_status`)
 VALUES
-  ('admin', 'Assessment Administrator', 'admin@example.test', '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'super_admin', 'active');
+  ('admin', 'Assessment Administrator', 'admin@example.test', '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'super_admin', 'active'),
+  ('job', 'Jobs Administrator', 'jobs_admin@example.test', '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'jobs_admin', 'active'),
+  ('about', 'About Administrator', 'about_admin@example.test', '$2y$12$oX825GLNK6TsXkYdjwJXRudm8zTJxqzJsHZYWXztJ9t1xRgonRC.i', 'about_admin', 'active');
 
 -- ============================================================================
 -- SECTION 2: JOB POSITIONS CATALOGUE (`jobs` table)

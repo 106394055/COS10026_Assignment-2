@@ -8,6 +8,21 @@
 
 ---
 
+ACCOUNTS TO TEST LOGIN:
+
+SUPER ADMIN
+username: admin
+password: admin
+
+JOB ADMIN
+username: job
+password: admin
+
+ABOUT ADMIN
+username: about
+password: admin
+
+
 ## 1. Project Overview
 
 VinFast Careers is a dynamic recruitment website developed as part of the COS10026 Web Technology Project.

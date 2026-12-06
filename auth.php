@@ -1,11 +1,5 @@
 <?php
-/**
- * VinFast Digital Retail — shared session and permission functions.
- * COS10026 Assignment 2, proposed five-role account system.
- *
- * IMPORTANT: This file does not change login.php or manage.php by itself.
- * Those pages must be integrated before public registration goes live.
- */
+/*VinFast Digital Retail — shared session and permission functions.*/
 declare(strict_types=1);
 
 /** Start the session before any HTML has been sent. */
@@ -47,9 +41,7 @@ function vf_can(string $role, string $permission): bool
         'about_admin' => [
             'manage_about', 'access_staff_dashboard', 'edit_own_profile',
         ],
-        'candidate' => [
-            'view_own_applications', 'edit_own_profile',
-        ],
+    
     ];
 
     return in_array($permission, $permissions[$role] ?? [], true);
@@ -90,8 +82,6 @@ function vf_sign_in(array $user): void
     $_SESSION['user_id'] = $id;
     $_SESSION['username'] = (string) $user['username'];
     $_SESSION['role'] = $role;
-    $_SESSION['candidate_id'] = ($user['candidate_id'] ?? null) === null
-        ? null : (int) $user['candidate_id'];
     $_SESSION['last_activity'] = time();
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -122,12 +112,6 @@ function vf_auth_service_unavailable(): never
     exit('Authentication service is temporarily unavailable.');
 }
 
-/**
- * Look up the logged-in user again on EVERY protected request.
- * This ensures disabled accounts or changed roles take effect immediately.
- * Temporary compatibility: recognizes the current login.php admin_user_id key.
- * No session role (legacy or otherwise) is trusted without a DB lookup.
- *
  * @return array<string, mixed>|null
  */
 function vf_current_user(): ?array
@@ -152,8 +136,7 @@ function vf_current_user(): ?array
         vf_auth_service_unavailable();
     }
 
-    $sql = 'SELECT user_id, username, full_name, email, role, account_status,
-                   candidate_id
+    $sql = 'SELECT user_id, username, full_name, email, role, account_status
             FROM users WHERE user_id = ? LIMIT 1';
     $stmt = mysqli_prepare($conn, $sql);
     if (!$stmt) {
@@ -178,8 +161,6 @@ function vf_current_user(): ?array
     // The authoritative role comes from the database, never a browser field.
     $_SESSION['role'] = (string) $user['role'];
     $_SESSION['user_id'] = (int) $user['user_id'];
-    $_SESSION['candidate_id'] = ($user['candidate_id'] ?? null) === null
-        ? null : (int) $user['candidate_id'];
     $_SESSION['last_activity'] = time();
     return $user;
 }
@@ -199,14 +180,4 @@ function vf_require_permission(string $permission): array
     return $user;
 }
 
-/** Ownership is checked as well as the candidate role (prevents IDOR). */
-function vf_require_candidate_owner(int $candidateId): array
-{
-    $user = vf_require_permission('view_own_applications');
-    if ($candidateId < 1 || $user['candidate_id'] === null
-        || (int) $user['candidate_id'] !== $candidateId) {
-        http_response_code(403);
-        exit('Access denied.');
-    }
-    return $user;
-}
+

@@ -1,8 +1,6 @@
 <?php
 /**
  * COS10026 Part 2 — SCRUM-83/84: Database-driven Jobs display and search.
- * Data source: vinfast_db.jobs (the team's exported jobs.sql).
- * The markup and CSS class names intentionally match the Part 1 Jobs page.
  */
 $pageTitle = 'VinFast Jobs page';
 $pageDescription = 'Explore job opportunities at VinFast Digital Retail.';
@@ -335,10 +333,10 @@ require __DIR__ . '/nav.inc';
                       <a class="hero-slider__dot" href="#slide-8" aria-label="Go to slide 8"></a>
                       <a class="hero-slider__dot" href="#slide-9" aria-label="Go to slide 9"></a>
                   </nav>
-                                </div> <!-- Inner hero-slider -->
-              </div> <!-- Outer hero-slider -->
-            </div> <!-- hero__media -->
-          </div> <!-- hero__grid -->
+                                </div> 
+              </div> 
+            </div> 
+          </div> 
         </section>
 
     <!-- 2. Breadcrumb -->
@@ -546,7 +544,7 @@ require __DIR__ . '/nav.inc';
     </section>
     <?php endforeach; ?>
 
-  </div><!-- .container.overview -->
+  </div>
   </main>
 
 <?php require __DIR__ . '/footer.inc'; ?>

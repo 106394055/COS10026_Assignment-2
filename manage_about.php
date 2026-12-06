@@ -1,8 +1,6 @@
 <?php
 /**
  * Team HCPS member-contribution manager.
- * Role restriction: about_admin (Dai) and super_admin (Quynh) only.
- * Uses the existing MySQL about table and shared project layout.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
