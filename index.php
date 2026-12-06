@@ -15,7 +15,7 @@ include 'header.inc';
 include 'nav.inc';
 ?>
 
-<main id="main-content">
+<main>
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-content">
@@ -105,7 +105,7 @@ include 'nav.inc';
             <td class="col-salary">
               <div class="info-box">
                 <img class="job-icon" src="images/Home/money-bag.png" alt="Money Bag Icon">
-                <div class="info">30 000 000 - 40 000 000 VND per month</div>
+                <div class="info">30 000 000 - 45 000 000 VND per month</div>
               </div>
             </td>
             <td class="col-tasks">
