@@ -35,7 +35,8 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
-        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only$db_error = true;
+        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only
+        $db_error = true;
     }
     mysqli_close($conn);
 }

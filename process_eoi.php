@@ -21,23 +21,25 @@ function eoi_h($value): string
 }
 
 // Retrieve and sanitise POST inputs
-$jobRef        = isset($_POST["jobRef"]) ? sanitise_input($_POST["jobRef"]) : "";
-$firstName     = isset($_POST["firstName"]) ? sanitise_input($_POST["firstName"]) : "";
-$lastName      = isset($_POST["lastName"]) ? sanitise_input($_POST["lastName"]) : "";
-$dob           = isset($_POST["dob"]) ? sanitise_input($_POST["dob"]) : "";
-$gender        = isset($_POST["gender"]) ? sanitise_input($_POST["gender"]) : "";
-$email         = isset($_POST["email"]) ? sanitise_input($_POST["email"]) : "";
-$phone         = isset($_POST["phone"]) ? sanitise_input($_POST["phone"]) : "";
-$state         = isset($_POST["state"]) ? sanitise_input($_POST["state"]) : "";
-$postcode      = isset($_POST["postcode"]) ? sanitise_input($_POST["postcode"]) : "";
-$streetAddress = isset($_POST["streetAddress"]) ? sanitise_input($_POST["streetAddress"]) : "";
-$suburb        = isset($_POST["suburb"]) ? sanitise_input($_POST["suburb"]) : "";
-$otherSkills   = isset($_POST["otherSkills"]) ? sanitise_input($_POST["otherSkills"]) : "";
+$jobRef        = is_string($_POST["jobRef"] ?? null) ? sanitise_input($_POST["jobRef"]) : "";
+$firstName     = is_string($_POST["firstName"] ?? null) ? sanitise_input($_POST["firstName"]) : "";
+$lastName      = is_string($_POST["lastName"] ?? null) ? sanitise_input($_POST["lastName"]) : "";
+$dob           = is_string($_POST["dob"] ?? null) ? sanitise_input($_POST["dob"]) : "";
+$gender        = is_string($_POST["gender"] ?? null) ? sanitise_input($_POST["gender"]) : "";
+$email         = is_string($_POST["email"] ?? null) ? sanitise_input($_POST["email"]) : "";
+$phone         = is_string($_POST["phone"] ?? null) ? sanitise_input($_POST["phone"]) : "";
+$state         = is_string($_POST["state"] ?? null) ? sanitise_input($_POST["state"]) : "";
+$postcode      = is_string($_POST["postcode"] ?? null) ? sanitise_input($_POST["postcode"]) : "";
+$streetAddress = is_string($_POST["streetAddress"] ?? null) ? sanitise_input($_POST["streetAddress"]) : "";
+$suburb        = is_string($_POST["suburb"] ?? null) ? sanitise_input($_POST["suburb"]) : "";
+$otherSkills   = is_string($_POST["otherSkills"] ?? null) ? sanitise_input($_POST["otherSkills"]) : "";
 
 $skillsRaw = isset($_POST["skills"]) && is_array($_POST["skills"]) ? $_POST["skills"] : [];
 $skillsClean = [];
 foreach ($skillsRaw as $skill) {
-    $skillsClean[] = sanitise_input($skill);
+    if (is_string($skill)) {
+        $skillsClean[] = sanitise_input($skill);
+    }
 }
 
 // Server-side validation
@@ -306,6 +308,7 @@ $pageAuthor = "Do Vu Khanh Quynh";
 $wrapperClass = "apply-page";
 $currentPage = "apply";
 
+session_cache_limiter('private_no_expire');
 include 'header.inc';
 include 'nav.inc';
 ?>
