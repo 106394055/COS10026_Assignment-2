@@ -9,7 +9,7 @@ $pageDescription = "Meet Team HCPS, the four Swinburne students who designed and
 $currentPage     = "about";
 $htmlClass       = "no-js";
 
-require_once "db_connect.php";   // shared connection by the team: gives us $conn (settings.php holds the credentials)
+require_once "db_connect.php";
 
 // ---- Query: all members, in display order --------------------------------
 $members  = array();
@@ -19,10 +19,8 @@ if (!$db_error) {
     $query = "SELECT member_id, student_id, full_name, initials, photo_path, photo_alt,
                      role_title, contribution_part1, contribution_part2, quote_vi, quote_en
               FROM about
-              ORDER BY display_order ASC";   // no user input in this query, so no injection risk
+              ORDER BY display_order ASC";
 
-    // PHP 8.1+ may throw an exception instead of returning false on a failed query,
-    // so both cases are handled: the visitor only ever sees a friendly message.
     try {
         $result = mysqli_query($conn, $query);
 
@@ -35,13 +33,12 @@ if (!$db_error) {
             $db_error = true;
         }
     } catch (Exception $e) {
-        error_log("about.php query failed: " . $e->getMessage());   // details go to the log only
+        error_log("about.php query failed: " . $e->getMessage());
         $db_error = true;
     }
     mysqli_close($conn);
 }
 
-// Helper: escape text safely and style standalone subheadings distinctly from body paragraphs
 function render_contribution_blocks($raw_text) {$lines = preg_split("/\r\n|\r|\n/", trim((string)$raw_text));$html  = "";
 
     foreach ($lines as$line) {
@@ -268,7 +265,6 @@ include "nav.inc";
                 <h2 class="about-section__title">4. Group Photo</h2>
                 <p class="about-section__subtitle">The team behind the site.</p>
                 <figure class="group-photo-wrapper">
-                    <!-- note: remember to update group-photo.jpg with our real photo -->
                     <img src="images/About/group-photo.jpg" alt="Group photo of Team HCPS members"
                         class="group-photo-img">
                     <figcaption>Figure 1: Team HCPS - Swinburne HCMC Campus</figcaption>
@@ -344,7 +340,6 @@ include "nav.inc";
 
                     <!-- right column: logo -->
                     <div class="ack-visual">
-                        <!-- note: add swinburne logo png to the images folder -->
                         <img src="images/About/swinburne-coverbook.jpg"
                             alt="Swinburne University of Technology Cover Book" class="ack-logo-img">
                     </div>
